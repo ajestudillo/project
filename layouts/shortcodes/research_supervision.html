@@ -1,0 +1,145 @@
+{{- $s := .Page.Params.supervision -}}
+{{- $masters := 0 -}}
+{{- range $s.masters -}}
+  {{- $masters = add $masters (len .students) -}}
+{{- end -}}
+{{- $undergraduate := 0 -}}
+{{- range $s.undergraduate -}}
+  {{- $undergraduate = add $undergraduate (len .students) -}}
+{{- end -}}
+
+<div class="research-supervision">
+  <style>
+    .research-supervision .supervision-stat {
+      border: 1px solid rgba(127, 127, 127, .35);
+      border-radius: .35rem;
+      padding: .8rem .35rem;
+      height: 100%;
+      text-align: center;
+      line-height: 1.35;
+    }
+    .research-supervision .supervision-number {
+      display: block;
+      font-size: 1.7rem;
+      font-weight: 600;
+      margin-bottom: .2rem;
+    }
+    .research-supervision .supervision-label { font-size: .85rem; }
+    .research-supervision .supervision-section { scroll-margin-top: 85px; }
+    .research-supervision .supervision-entry {
+      padding: .65rem 0;
+      border-bottom: 1px solid rgba(127, 127, 127, .28);
+    }
+    .research-supervision .supervision-meta { opacity: .8; font-size: .85rem; }
+    .research-supervision .supervision-year {
+      border-bottom: 1px solid rgba(127, 127, 127, .28);
+      padding: .7rem 0;
+    }
+    .research-supervision .supervision-year summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .research-supervision .supervision-year[open] summary { margin-bottom: .75rem; }
+    .research-supervision .supervision-year table {
+      width: 100%;
+      table-layout: auto;
+      font-size: .9rem;
+      margin-bottom: .25rem;
+    }
+    .research-supervision .supervision-year th,
+    .research-supervision .supervision-year td {
+      white-space: normal;
+      overflow-wrap: break-word;
+      vertical-align: top;
+    }
+    .research-supervision .supervision-year th:first-child { width: 30%; }
+  </style>
+
+  <div class="row mb-3">
+    <div class="col-6 col-md-3 mb-2">
+      <div class="supervision-stat"><span class="supervision-number">{{ len $s.postdoctoral }}</span><span class="supervision-label">Postdoctoral researchers</span></div>
+    </div>
+    <div class="col-6 col-md-3 mb-2">
+      <div class="supervision-stat"><span class="supervision-number">{{ len $s.phd }}</span><span class="supervision-label">PhD students</span></div>
+    </div>
+    <div class="col-6 col-md-3 mb-2">
+      <div class="supervision-stat"><span class="supervision-number">{{ $masters }}</span><span class="supervision-label">Master's students</span></div>
+    </div>
+    <div class="col-6 col-md-3 mb-2">
+      <div class="supervision-stat"><span class="supervision-number">{{ $undergraduate }}</span><span class="supervision-label">Undergraduate projects</span></div>
+    </div>
+  </div>
+
+  <nav aria-label="Supervision categories" class="d-flex flex-wrap justify-content-center mb-4">
+    <a class="btn btn-outline-primary btn-sm m-1" href="#postdoctoral-supervision">Postdoctoral</a>
+    <a class="btn btn-outline-primary btn-sm m-1" href="#phd-supervision">PhD</a>
+    <a class="btn btn-outline-primary btn-sm m-1" href="#masters-supervision">Master's</a>
+    <a class="btn btn-outline-primary btn-sm m-1" href="#undergraduate-supervision">Undergraduate</a>
+  </nav>
+
+  <section aria-labelledby="postdoctoral-supervision">
+    <h2 id="postdoctoral-supervision" class="supervision-section">Postdoctoral Supervision</h2>
+    {{ range $s.postdoctoral }}
+    <div class="supervision-entry">
+      <strong>{{ .name }}</strong>
+      {{ if eq .status "Current" }}<span class="badge badge-success ml-2">Current</span>{{ end }}
+      <div>{{ .project }}</div>
+      <div class="supervision-meta">{{ .dates }}</div>
+    </div>
+    {{ end }}
+  </section>
+
+  <section aria-labelledby="phd-supervision" class="mt-4">
+    <h2 id="phd-supervision" class="supervision-section">PhD Supervision</h2>
+    <h3>Current PhD Students</h3>
+    {{ range $s.phd }}{{ if eq .status "Current" }}
+    <div class="supervision-entry">
+      <strong>{{ .name }}</strong>
+      <div>{{ .project }}</div>
+      <div class="supervision-meta">{{ .dates }} · {{ .role }}</div>
+    </div>
+    {{ end }}{{ end }}
+    <h3 class="mt-4">Completed PhD Students</h3>
+    {{ range $s.phd }}{{ if eq .status "Completed" }}
+    <div class="supervision-entry">
+      <strong>{{ .name }}</strong>
+      <div>{{ .project }}</div>
+      <div class="supervision-meta">{{ .dates }} · {{ .role }}</div>
+    </div>
+    {{ end }}{{ end }}
+  </section>
+
+  <section aria-labelledby="masters-supervision" class="mt-4">
+    <h2 id="masters-supervision" class="supervision-section">Master's Supervision</h2>
+    {{ range $i, $year := $s.masters }}
+    {{ if eq $i 0 }}<details class="supervision-year" open>{{ else }}<details class="supervision-year">{{ end }}
+      <summary>{{ $year.year }} <span class="supervision-meta">({{ len $year.students }})</span></summary>
+      <div class="table-responsive">
+        <table class="table">
+          <thead><tr><th scope="col">Student</th><th scope="col">Research project</th></tr></thead>
+          <tbody>
+            {{ range $year.students }}<tr><td>{{ .name }}</td><td>{{ .project }}</td></tr>{{ end }}
+          </tbody>
+        </table>
+      </div>
+    </details>
+    {{ end }}
+  </section>
+
+  <section aria-labelledby="undergraduate-supervision" class="mt-4">
+    <h2 id="undergraduate-supervision" class="supervision-section">Undergraduate Supervision</h2>
+    {{ range $i, $year := $s.undergraduate }}
+    {{ if eq $i 0 }}<details class="supervision-year" open>{{ else }}<details class="supervision-year">{{ end }}
+      <summary>{{ $year.year }} <span class="supervision-meta">({{ len $year.students }})</span></summary>
+      <div class="table-responsive">
+        <table class="table">
+          <thead><tr><th scope="col">Student</th><th scope="col">Research project</th></tr></thead>
+          <tbody>
+            {{ range $year.students }}<tr><td>{{ .name }}</td><td>{{ .project }}</td></tr>{{ end }}
+          </tbody>
+        </table>
+      </div>
+    </details>
+    {{ end }}
+  </section>
+</div>
