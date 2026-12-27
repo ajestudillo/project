@@ -1,0 +1,106 @@
+{{- $kind := .Get 0 -}}
+{{- $detail := site.GetPage (printf "/%s/index.md" $kind) -}}
+{{- if not $detail -}}
+  {{- errorf "Homepage academic summary: missing content/%s/index.md" $kind -}}
+{{- else -}}
+
+{{- if eq $kind "conferences" -}}
+  {{/* The Publications widget provides its own archive link. These selectors
+       style that link and the two new archive links identically. */}}
+  <style>
+    #publications .see-all,
+    #conferences .see-all,
+    #supervision .see-all {
+      margin-top: 1.5rem;
+      text-transform: none;
+    }
+    #publications .see-all > a,
+    #conferences .see-all > a,
+    #supervision .see-all > a {
+      display: inline-flex;
+      align-items: center;
+      padding: .5rem .85rem;
+      border: 1px solid currentColor;
+      border-radius: .25rem;
+      font-size: .9rem;
+      line-height: 1.4;
+      text-decoration: none;
+    }
+    #publications .see-all > a:hover,
+    #conferences .see-all > a:hover,
+    #supervision .see-all > a:hover {
+      background-color: rgba(127, 127, 127, .12);
+      text-decoration: none;
+    }
+    #publications .see-all > a i,
+    #conferences .see-all > a i,
+    #supervision .see-all > a i {
+      margin-left: .5rem;
+    }
+    #supervision .home-supervision-stat {
+      border: 1px solid rgba(127, 127, 127, .35);
+      border-radius: .35rem;
+      padding: .8rem .35rem;
+      height: 100%;
+      text-align: center;
+      line-height: 1.35;
+    }
+    #supervision .home-supervision-number {
+      display: block;
+      font-size: 1.7rem;
+      font-weight: 600;
+      margin-bottom: .2rem;
+    }
+    #supervision .home-supervision-label { font-size: .85rem; }
+  </style>
+
+  {{- $shown := 0 -}}
+  {{- range sort $detail.Params.conference_presentations.years "year" "desc" -}}
+    {{- $year := .year -}}
+    {{- range .presentations -}}
+      {{- if lt $shown 5 -}}
+        <div class="pub-list-item" style="margin-bottom: 1rem">
+          <i class="far fa-file-alt pub-icon" aria-hidden="true"></i>
+          <span class="article-metadata li-cite-author">{{ .authors }}</span>
+          ({{ $year }}).
+          <strong>{{ .title }}</strong> · {{ .venue }}
+          <span class="article-metadata">({{ .kind }} presentation)</span>
+        </div>
+        {{- $shown = add $shown 1 -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  <div class="see-all"><a href="{{ $detail.RelPermalink }}">View all conference presentations <i class="fas fa-angle-right" aria-hidden="true"></i></a></div>
+
+{{- else if eq $kind "supervision" -}}
+  {{- $s := $detail.Params.supervision -}}
+  {{- $masters := 0 -}}
+  {{- range $s.masters -}}{{- $masters = add $masters (len .students) -}}{{- end -}}
+  {{- $undergraduate := 0 -}}
+  {{- range $s.undergraduate -}}{{- $undergraduate = add $undergraduate (len .students) -}}{{- end -}}
+
+  {{/* Reuse the introduction before the full-page shortcode. This reads the
+       Markdown source rather than rendering the full page recursively. */}}
+  {{- $intro := index (split $detail.RawContent "{{< research_supervision >}}") 0 -}}
+  {{- $intro | markdownify -}}
+
+  <div class="row mt-3">
+    <div class="col-6 col-md-3 mb-2">
+      <div class="home-supervision-stat"><span class="home-supervision-number">{{ len $s.postdoctoral }}</span><span class="home-supervision-label">Postdoctoral researchers</span></div>
+    </div>
+    <div class="col-6 col-md-3 mb-2">
+      <div class="home-supervision-stat"><span class="home-supervision-number">{{ len $s.phd }}</span><span class="home-supervision-label">PhD students</span></div>
+    </div>
+    <div class="col-6 col-md-3 mb-2">
+      <div class="home-supervision-stat"><span class="home-supervision-number">{{ $masters }}</span><span class="home-supervision-label">Master's students</span></div>
+    </div>
+    <div class="col-6 col-md-3 mb-2">
+      <div class="home-supervision-stat"><span class="home-supervision-number">{{ $undergraduate }}</span><span class="home-supervision-label">Undergraduate projects</span></div>
+    </div>
+  </div>
+
+  <div class="see-all"><a href="{{ $detail.RelPermalink }}">View all supervision records <i class="fas fa-angle-right" aria-hidden="true"></i></a></div>
+
+{{- end -}}
+{{- end -}}
