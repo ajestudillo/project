@@ -1,0 +1,83 @@
+{{- $mode := .Get 0 -}}
+{{- $page := site.GetPage "/highlights/index.md" -}}
+{{- if not $page -}}
+  {{- errorf "Academic highlights: missing content/highlights/index.md" -}}
+{{- else -}}
+  {{- $items := $page.Params.highlights -}}
+  <div class="academic-highlights">
+    <style>
+      .academic-highlights .highlight-year {
+        margin-top: 1.6rem;
+        margin-bottom: .6rem;
+      }
+      .academic-highlights .highlight-entry {
+        padding: .8rem 0;
+        border-bottom: 1px solid rgba(127, 127, 127, .28);
+      }
+      .academic-highlights .highlight-category {
+        font-size: .79rem;
+        opacity: .78;
+        margin: 0 0 .25rem;
+      }
+      .academic-highlights .highlight-title {
+        font-size: 1rem;
+        line-height: 1.35;
+        font-weight: 600;
+        margin-bottom: .3rem;
+      }
+      .academic-highlights .highlight-description {
+        font-size: .92rem;
+        line-height: 1.55;
+      }
+      .academic-highlights .highlight-title a { color: inherit; text-decoration: underline; }
+      #highlights .highlight-entry {
+        height: 100%;
+        padding: 1rem;
+        border: 1px solid rgba(127, 127, 127, .30);
+        border-radius: .35rem;
+      }
+      #highlights .see-all {
+        margin-top: 1rem;
+        text-transform: none;
+      }
+      #highlights .see-all > a {
+        display: inline-flex;
+        align-items: center;
+        padding: .5rem .85rem;
+        border: 1px solid currentColor;
+        border-radius: .25rem;
+        font-size: .9rem;
+        text-decoration: none;
+      }
+      #highlights .see-all > a:hover { background-color: rgba(127, 127, 127, .12); }
+      #highlights .see-all i { margin-left: .5rem; }
+    </style>
+    {{- if eq $mode "recent" -}}
+      <div class="row">
+        {{ range first 5 $items }}
+        <div class="col-12 col-md-6 mb-3">
+          <div class="highlight-entry">
+            <div class="highlight-category">{{ .year }} · {{ .category }}</div>
+            <div class="highlight-title">{{ if .link }}<a href="{{ .link }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</div>
+            <div class="highlight-description">{{ .description }}</div>
+          </div>
+        </div>
+        {{ end }}
+      </div>
+      <div class="see-all"><a href="{{ $page.RelPermalink }}">View all highlights <i class="fas fa-angle-right" aria-hidden="true"></i></a></div>
+    {{- else -}}
+      {{- $lastYear := "" -}}
+      {{ range $items }}
+        {{ if ne .year $lastYear }}
+          <h2 class="highlight-year">{{ .year }}</h2>
+          {{ $lastYear = .year }}
+        {{ end }}
+        <div class="highlight-entry">
+          <div class="highlight-category">{{ .category }}</div>
+          <div class="highlight-title">{{ if .link }}<a href="{{ .link }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</div>
+          <div class="highlight-description">{{ .description }}</div>
+        </div>
+      {{ end }}
+    {{- end -}}
+  </div>
+{{- end -}}

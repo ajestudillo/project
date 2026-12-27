@@ -1,4 +1,5 @@
 ---
+active: false
 # This file represents a page section.
 # active: true
 widget: accomplishments

@@ -1,0 +1,57 @@
+<div class="academic-portfolio">
+  <style>
+    #academic-profile .academic-portfolio-card {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      height: 100%;
+      padding: 1.15rem 1rem;
+      border: 1px solid rgba(127, 127, 127, .35);
+      border-radius: .4rem;
+      color: inherit;
+      text-decoration: none;
+      transition: background-color .15s, border-color .15s;
+    }
+    #academic-profile .academic-portfolio-card:hover,
+    #academic-profile .academic-portfolio-card:focus {
+      background-color: rgba(127, 127, 127, .10);
+      border-color: currentColor;
+      text-decoration: none;
+    }
+    #academic-profile .academic-portfolio-icon {
+      width: 1.5rem;
+      flex: 0 0 1.5rem;
+      text-align: center;
+      font-size: 1.25rem;
+    }
+    #academic-profile .academic-portfolio-title {
+      flex: 1;
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+    #academic-profile .academic-portfolio-arrow { opacity: .7; }
+  </style>
+
+  {{- $cards := slice
+      (dict "title" "Academic Career" "path" "/academic-career/" "icon" "fas fa-graduation-cap")
+      (dict "title" "Research Projects" "path" "/research-projects/" "icon" "fas fa-flask")
+      (dict "title" "Publications" "path" "/publication/" "icon" "fas fa-book-open")
+      (dict "title" "Conference Presentations" "path" "/conferences/" "icon" "fas fa-file-alt")
+      (dict "title" "Teaching Portfolio" "path" "/teaching-portfolio/" "icon" "fas fa-chalkboard-teacher")
+      (dict "title" "Supervision" "path" "/supervision/" "icon" "fas fa-users")
+  -}}
+  <nav aria-label="Explore my academic profile">
+    <div class="row">
+      {{ range $cards }}
+      <div class="col-12 col-sm-6 col-lg-4 mb-3">
+        <a class="academic-portfolio-card" href="{{ .path | relLangURL }}">
+          <i class="{{ .icon }} academic-portfolio-icon" aria-hidden="true"></i>
+          <span class="academic-portfolio-title">{{ .title }}</span>
+          <i class="fas fa-angle-right academic-portfolio-arrow" aria-hidden="true"></i>
+        </a>
+      </div>
+      {{ end }}
+    </div>
+  </nav>
+</div>
