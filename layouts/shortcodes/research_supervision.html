@@ -41,6 +41,10 @@
     }
     .research-supervision .supervision-year[open] summary { margin-bottom: .75rem; }
     .research-supervision .supervision-year table {
+      /* Override Wowchemy's always-scrolling, block-level tables.
+         The surrounding .table-responsive handles overflow if needed. */
+      display: table;
+      overflow: visible;
       width: 100%;
       table-layout: auto;
       font-size: .9rem;
@@ -53,6 +57,31 @@
       vertical-align: top;
     }
     .research-supervision .supervision-year th:first-child { width: 30%; }
+
+    /* Match Wowchemy's body.dark theme, rather than Bootstrap's default
+       dark table text. Scoped to supervision tables only. */
+    body.dark .research-supervision .supervision-year .table-responsive {
+      color-scheme: dark;
+    }
+    body.dark .research-supervision .supervision-year table,
+    body.dark .research-supervision .supervision-year table th,
+    body.dark .research-supervision .supervision-year table td {
+      color: #f8f8f2;
+      border-color: #555866;
+    }
+    body.dark .research-supervision .supervision-year table thead th {
+      background-color: #282a36;
+      border-bottom-color: #555866;
+    }
+    body.dark .research-supervision .supervision-year table tbody tr:nth-child(odd) td {
+      background-color: #323440;
+    }
+    body.dark .research-supervision .supervision-year table tbody tr:nth-child(even) td {
+      background-color: #282a36;
+    }
+    body.dark .research-supervision .supervision-year table tbody tr:hover td {
+      background-color: #3c3e4a;
+    }
   </style>
 
   <div class="row mb-3">
