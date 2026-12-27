@@ -1,0 +1,112 @@
+{{- $c := .Page.Params.conference_presentations -}}
+{{- $papers := 0 -}}
+{{- $posters := 0 -}}
+{{- range $c.years -}}
+  {{- range .presentations -}}
+    {{- if eq .kind "Paper" -}}{{- $papers = add $papers 1 -}}{{- end -}}
+    {{- if eq .kind "Poster" -}}{{- $posters = add $posters 1 -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+
+<div class="conference-presentations">
+  <style>
+    .conference-presentations .conference-stat {
+      border: 1px solid rgba(127, 127, 127, .35);
+      border-radius: .35rem;
+      padding: .8rem .35rem;
+      height: 100%;
+      text-align: center;
+      line-height: 1.35;
+    }
+    .conference-presentations .conference-number {
+      display: block;
+      font-size: 1.7rem;
+      font-weight: 600;
+      margin-bottom: .2rem;
+    }
+    .conference-presentations .conference-label { font-size: .85rem; }
+    .conference-presentations .conference-section { scroll-margin-top: 85px; }
+    .conference-presentations .conference-entry {
+      padding: .8rem 0;
+      border-bottom: 1px solid rgba(127, 127, 127, .28);
+      overflow-wrap: break-word;
+    }
+    .conference-presentations .conference-entry:last-child { border-bottom: 0; }
+    .conference-presentations .conference-title { font-weight: 600; }
+    .conference-presentations .conference-meta { opacity: .84; font-size: .85rem; }
+    .conference-presentations .conference-authors { font-size: .9rem; margin: .25rem 0; }
+    .conference-presentations .conference-venue { font-size: .9rem; }
+    .conference-presentations .conference-type {
+      display: inline-block;
+      margin: .25rem 0 .1rem;
+      border: 1px solid rgba(127, 127, 127, .45);
+      border-radius: .25rem;
+      padding: .12rem .45rem;
+      font-size: .76rem;
+      line-height: 1.4;
+    }
+    .conference-presentations .conference-year {
+      border-bottom: 1px solid rgba(127, 127, 127, .28);
+      padding: .75rem 0;
+    }
+    .conference-presentations .conference-year summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .conference-presentations .conference-year[open] summary { margin-bottom: .65rem; }
+    .conference-presentations .conference-legend {
+      font-size: .8rem;
+      opacity: .85;
+      margin: .75rem 0;
+    }
+  </style>
+
+  <div class="row mb-3">
+    <div class="col-6 col-md-3 mb-2">
+      <div class="conference-stat"><span class="conference-number">{{ add $papers $posters }}</span><span class="conference-label">Conference contributions</span></div>
+    </div>
+    <div class="col-6 col-md-3 mb-2">
+      <div class="conference-stat"><span class="conference-number">{{ $papers }}</span><span class="conference-label">Paper presentations</span></div>
+    </div>
+    <div class="col-6 col-md-3 mb-2">
+      <div class="conference-stat"><span class="conference-number">{{ $posters }}</span><span class="conference-label">Poster presentations</span></div>
+    </div>
+    <div class="col-6 col-md-3 mb-2">
+      <div class="conference-stat"><span class="conference-number">{{ len $c.invited }}</span><span class="conference-label">Invited conference talks &amp; keynotes</span></div>
+    </div>
+  </div>
+
+  <nav aria-label="Conference presentation categories" class="d-flex flex-wrap justify-content-center mb-4">
+    <a class="btn btn-outline-primary btn-sm m-1" href="#invited-conference-talks">Invited talks &amp; keynotes</a>
+    <a class="btn btn-outline-primary btn-sm m-1" href="#conference-papers-and-posters">Papers &amp; posters</a>
+  </nav>
+
+  <section aria-labelledby="invited-conference-talks">
+    <h2 id="invited-conference-talks" class="conference-section">Invited Conference Talks and Keynotes</h2>
+    {{ range $c.invited }}
+    <div class="conference-entry">
+      <div class="conference-title">{{ .title }}</div>
+      <div class="conference-meta">{{ .year }} · {{ .kind }}</div>
+      <div class="conference-venue">{{ .venue }}</div>
+    </div>
+    {{ end }}
+  </section>
+
+  <section aria-labelledby="conference-papers-and-posters" class="mt-4">
+    <h2 id="conference-papers-and-posters" class="conference-section">Conference Papers and Posters</h2>
+    <p class="conference-legend"><strong>*</strong> Undergraduate student supervision &nbsp;·&nbsp; <strong>**</strong> Postgraduate student supervision</p>
+    {{ range $i, $year := $c.years }}
+    {{ if eq $i 0 }}<details class="conference-year" open>{{ else }}<details class="conference-year">{{ end }}
+      <summary>{{ $year.year }} <span class="conference-meta">({{ len $year.presentations }})</span></summary>
+      {{ range $year.presentations }}
+      <div class="conference-entry">
+        <div class="conference-title">{{ .title }}</div>
+        <div class="conference-authors">{{ .authors }}</div>
+        <div class="conference-venue">{{ .venue }}</div>
+        <span class="conference-type">{{ .kind }} presentation</span>
+      </div>
+      {{ end }}
+    </details>
+    {{ end }}
+  </section>
+</div>

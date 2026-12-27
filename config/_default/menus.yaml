@@ -16,6 +16,9 @@ main:
   - name: Publications
     url: '/#publications'
     weight: 40
+  - name: Conference Presentations
+    url: '/conferences/'
+    weight: 45
   - name: Teaching Portfolio
     url: '/#teaching'
     weight: 50
