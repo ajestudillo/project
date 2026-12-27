@@ -10,27 +10,27 @@ authors:
 - Natalie Mestry
 - Sarah Bate
 date: "2024-09-01T00:00:00Z"
-doi: ""
+doi: "10.4324/9781003323112-14"
 featured: false
 # image:
 #   caption: 'Image credit: [**Unsplash**](https://unsplash.com/photos/jdD8gXaTZsc)'
 #   focal_point: ""
 #   preview_only: false
 projects: []
-publication: "*In E. Pica, D. Ross, & J. Pozzulo. The Impact of Technology on the Criminal Justice System. London: Routledge.*"
+publication: "In E. Pica, D. Ross, & J. Pozzulo (Eds.), *The Impact of Technology on the Criminal Justice System: A Psychological Overview* (pp. 272–300). Routledge."
 publication_short: ""
-publication_types:
-- "2"
+publication_types: ["6"]
 publishDate: "2024-09-01T00:00:00Z"
 # slides: example
 # summary: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis posuere tellus
 #   ac convallis placerat. Proin tincidunt magna sed ex sollicitudin condimentum.
 tags:
 - Source Themes
-title: "Super-recognizers and the Legal System"
+title: "“Super-recognizers” and the Legal System"
 # url_code: ""
 # url_dataset: ""
 url_pdf: ""
+url_source: "https://doi.org/10.4324/9781003323112-14"
 # url_poster: ""
 # url_project: ""
 # url_slides: ""

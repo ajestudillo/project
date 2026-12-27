@@ -6,7 +6,7 @@ abstract: The face is the primary visual signpost of our identity, but the proce
 authors:
 - admin
 - Markus Bindemann
-date: "2017-010-01T00:00:00Z"
+date: "2017-10-01T00:00:00Z"
 doi: ""
 featured: false
 # image:
@@ -16,8 +16,7 @@ featured: false
 projects: []
 publication: "*In M. Bindemann & A. M Megreya. Face processing: Systems, disorders and cultural differences*"
 publication_short: ""
-publication_types:
-- "2"
+publication_types: ["6"]
 publishDate: "2017-10-01T00:00:00Z"
 # slides: example
 # summary: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis posuere tellus

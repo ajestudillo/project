@@ -7,18 +7,19 @@ authors:
 - admin
 - Peter Hills
 - Hoo Keat Wong
-doi: ""
+doi: "10.1016/j.jarmac.2021.07.002"
 featured: false
 # image:
 #   caption: 'Image credit: [**Unsplash**](https://unsplash.com/photos/jdD8gXaTZsc)'
 #   focal_point: ""
 #   preview_only: false
 projects: []
-publication: '*Journal of Applied Research in Memory and Cognition, 10*(4)'
+publication: "*Journal of Applied Research in Memory and Cognition, 10*(4), 554–563"
 publication_short: ""
 publication_types:
 - "2"
 publishDate: "2021-12-01T00:00:00Z"
+date: "2021-12-01T00:00:00Z"
 # slides: example
 # summary: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis posuere tellus
 #   ac convallis placerat. Proin tincidunt magna sed ex sollicitudin condimentum.
@@ -27,7 +28,8 @@ tags:
 title: "The Effect of Face Masks on Forensic Face Matching: An Individual Differences Study"
 # url_code: ""
 # url_dataset: ""
-url_pdf: https://www.researchgate.net/publication/362961800_A_more_featural_based_processing_for_the_self-face_An_eye-tracking_study
+url_pdf: "https://eprints.bournemouth.ac.uk/36005/3/Mask_accepted.pdf"
+url_source: "https://doi.org/10.1016/j.jarmac.2021.07.002"
 # url_poster: ""
 # url_project: ""
 # url_slides: ""
